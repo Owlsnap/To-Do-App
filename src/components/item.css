@@ -1,0 +1,416 @@
+.todo-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.25rem;
+    margin: 0.75rem;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 16px;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(10px);
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    position: relative;
+    overflow: hidden;
+    animation: slideInFromRight 0.5s ease-out;
+}
+
+.todo-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+}
+
+.todo-item.completed {
+    opacity: 0.7;
+    background: rgba(248, 249, 250, 0.8);
+}
+
+.todo-item.completed .todo-text {
+    text-decoration: line-through;
+    color: #6c757d;
+}
+
+.todo-left {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    gap: 1rem;
+}
+
+.checkbox {
+    width: 24px;
+    height: 24px;
+    border: 2px solid #d1d5db;
+    border-radius: 50%;
+    background: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+}
+
+.checkbox:hover {
+    border-color: #667eea;
+    transform: scale(1.1);
+}
+
+.todo-item.completed .checkbox {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-color: #667eea;
+}
+
+.checkmark {
+    color: white;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+.todo-content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    flex: 1;
+}
+
+.todo-text {
+    font-size: 1rem;
+    color: #2c3e50;
+    font-weight: 500;
+    line-height: 1.4;
+    margin: 0;
+}
+
+.todo-category {
+    font-size: 0.75rem;
+    color: #667eea;
+    background: rgba(102, 126, 234, 0.1);
+    padding: 0.125rem 0.5rem;
+    border-radius: 12px;
+    align-self: flex-start;
+    font-weight: 500;
+}
+
+.todo-due-date {
+    font-size: 0.75rem;
+    color: #e74c3c;
+    font-weight: 500;
+}
+
+.edit-container {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    width: 100%;
+}
+
+.edit-input {
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 1rem;
+    color: #2c3e50;
+    font-weight: 500;
+    width: 100%;
+    padding: 0.25rem 0;
+    border-bottom: 2px solid #667eea;
+}
+
+.edit-date-section {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.date-picker-toggle {
+    background: rgba(102, 126, 234, 0.1);
+    border: 1px solid rgba(102, 126, 234, 0.2);
+    border-radius: 6px;
+    padding: 0.25rem 0.5rem;
+    font-size: 0.75rem;
+    color: #667eea;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.date-picker-toggle:hover {
+    background: rgba(102, 126, 234, 0.2);
+    transform: scale(1.05);
+}
+
+.date-picker-container {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: white;
+    border: 1px solid rgba(102, 126, 234, 0.2);
+    border-radius: 8px;
+    padding: 0.5rem;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    z-index: 100;
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.edit-date-input {
+    border: 1px solid #d1d5db;
+    border-radius: 4px;
+    padding: 0.25rem;
+    font-size: 0.75rem;
+    outline: none;
+    transition: border-color 0.3s ease;
+}
+
+.edit-date-input:focus {
+    border-color: #667eea;
+}
+
+.clear-date-btn {
+    background: rgba(231, 76, 60, 0.1);
+    border: none;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    color: #e74c3c;
+    transition: all 0.3s ease;
+}
+
+.clear-date-btn:hover {
+    background: rgba(231, 76, 60, 0.2);
+    transform: scale(1.1);
+}
+
+.edit-actions {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 0.25rem;
+}
+
+.save-btn,
+.cancel-btn {
+    width: 24px;
+    height: 24px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.save-btn {
+    background: rgba(34, 197, 94, 0.1);
+    color: #22c55e;
+}
+
+.save-btn:hover {
+    background: rgba(34, 197, 94, 0.2);
+    transform: scale(1.1);
+}
+
+.cancel-btn {
+    background: rgba(239, 68, 68, 0.1);
+    color: #ef4444;
+}
+
+.cancel-btn:hover {
+    background: rgba(239, 68, 68, 0.2);
+    transform: scale(1.1);
+}
+
+.todo-right {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.priority-indicator {
+    width: 4px;
+    height: 40px;
+    border-radius: 2px;
+    flex-shrink: 0;
+}
+
+.todo-actions {
+    display: flex;
+    gap: 0.5rem;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.todo-item:hover .todo-actions {
+    opacity: 1;
+}
+
+.edit-btn,
+.delete-btn {
+    width: 32px;
+    height: 32px;
+    border: none;
+    background: rgba(108, 117, 125, 0.1);
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    color: #6c757d;
+}
+
+.edit-btn svg,
+.delete-btn svg {
+    width: 16px;
+    height: 16px;
+}
+
+.edit-btn:hover {
+    background: rgba(102, 126, 234, 0.1);
+    transform: scale(1.1);
+}
+
+.delete-btn:hover {
+    background: rgba(231, 76, 60, 0.1);
+    transform: scale(1.1);
+}
+
+/* Animations */
+@keyframes slideInFromRight {
+    from {
+        opacity: 0;
+        transform: translateX(100px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideOutToRight {
+    from {
+        opacity: 1;
+        transform: translateX(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateX(100px);
+    }
+}
+
+@keyframes checkAnimation {
+    0% {
+        transform: scale(0.8);
+    }
+    50% {
+        transform: scale(1.2);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+@keyframes completeAnimation {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.02);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+.todo-item.completed {
+    animation: completeAnimation 0.5s ease-out;
+}
+
+.checkmark {
+    animation: checkAnimation 0.3s ease-out;
+}
+
+.todo-item.removing {
+    animation: slideOutToRight 0.3s ease-out forwards;
+}
+
+/* Enhanced interactive states */
+.checkbox:active {
+    transform: scale(0.9);
+}
+
+.edit-btn:active,
+.delete-btn:active {
+    transform: scale(0.9);
+}
+
+/* Hover effects with better transitions */
+.todo-item:hover {
+    transform: translateY(-3px) scale(1.01);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.15);
+}
+
+.todo-item:hover .priority-indicator {
+    transform: scaleX(1.5);
+    transition: transform 0.3s ease;
+}
+
+/* Loading skeleton animation */
+.todo-item.loading {
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 400% 100%;
+    animation: shimmer 1.2s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: -468px 0;
+    }
+    100% {
+        background-position: 468px 0;
+    }
+}
+
+/* Focus states for accessibility */
+.checkbox:focus,
+.edit-btn:focus,
+.delete-btn:focus {
+    outline: 2px solid #667eea;
+    outline-offset: 2px;
+}
+
+.edit-input:focus {
+    background: rgba(102, 126, 234, 0.05);
+    border-color: #667eea;
+    transform: scale(1.01);
+}
+
+@media (max-width: 768px) {
+    .todo-item {
+        padding: 1rem;
+        margin-bottom: 0.5rem;
+    }
+    
+    .todo-actions {
+        opacity: 1;
+    }
+    
+    .edit-btn,
+    .delete-btn {
+        width: 28px;
+        height: 28px;
+    }
+    
+    /* Reduce animation intensity on mobile */
+    .todo-item:hover {
+        transform: translateY(-1px);
+    }
+}
